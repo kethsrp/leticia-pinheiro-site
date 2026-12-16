@@ -76,8 +76,12 @@ a.cartao:hover,a.cartao:focus-visible{border-color:var(--ouro);background:#fffff
 .cartao small{font-size:13px;color:#d6c2d0}
 .cartao b{font:600 24px/1.2 "Cormorant Garamond",Georgia,serif;color:var(--ouro2);overflow-wrap:anywhere}
 @media(prefers-reduced-motion:reduce){.cartao{transition:none}}
-footer{background:#2b0126;color:#cdb9c8;font-size:14px;padding:32px 0}
-footer p{margin:.4em 0;max-width:70em}
+footer{background:#2b0126;color:#cdb9c8;font-size:14px;padding:24px 0}
+.rodape{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px}
+footer p{margin:0}
+footer a{color:var(--ouro2)}
+.avisos{border-top:1px solid var(--line);padding:28px 0 40px;font-size:13px;color:var(--muted)}
+.avisos p{margin:.4em 0;max-width:70em}
 /* calculadora */
 #calc{display:none}
 body.calc #calc{display:block}body.calc #landing{display:none}
@@ -239,12 +243,16 @@ input[type=text],input[type=email],input[type=tel],input[type=time],input[type=n
       <p class="vazio">Preencha o formulário ao lado. Nada é cobrado e o resultado sai na hora.</p>
     </div>
   </div>
+  <div class="avisos"><div class="wrap">
+    <p><b>Letícia Pinheiro</b> · Advogada Trabalhista · OAB/PR 96.864</p>
+    <p>O simulador não substitui a análise individual do caso por advogado. Convenções e acordos coletivos, escalas especiais (como 12x36) e regras de cada categoria podem alterar o resultado. Conteúdo de caráter exclusivamente informativo, nos termos do Código de Ética e Disciplina e do Provimento 205/2021 do Conselho Federal da OAB.</p>
+    <p>Seus dados são tratados conforme a LGPD, usados para o cálculo e para fins estatísticos e, se você autorizar, para o envio de atualizações pelo WhatsApp. Para pedir a exclusão, utilize os canais informados na página inicial.</p>
+  </div></div>
 </main>
 
-<footer><div class="wrap">
-  <p><b>Letícia Pinheiro</b> · Advogada Trabalhista · OAB/PR 96.864</p>
-  <p>O simulador não substitui a análise individual do caso por advogado. Convenções e acordos coletivos, escalas especiais (como 12x36) e regras de cada categoria podem alterar o resultado. Conteúdo de caráter exclusivamente informativo, nos termos do Código de Ética e Disciplina e do Provimento 205/2021 do Conselho Federal da OAB.</p>
-  <p>Seus dados são tratados conforme a LGPD, usados para o cálculo e para fins estatísticos e, se você autorizar, para o envio de atualizações pelo WhatsApp. Para pedir a exclusão, entre em contato pelos canais acima.</p>
+<footer><div class="wrap rodape">
+  <p>© <span id="ano">2026</span> Letícia Pinheiro. Todos os direitos reservados.</p>
+  <p>Página criada por Kethleen · <a href="https://instagram.com/kethsrp" target="_blank" rel="noopener">@kethsrp</a> · <a href="https://www.linkedin.com/in/kethleensrpereira/" target="_blank" rel="noopener">LinkedIn</a></p>
 </div></footer>
 
 <script src="regras.js"></script>
@@ -298,6 +306,8 @@ $('dadosContato').innerHTML = [
   C.cidade ? cartao('local', 'Cidade', C.cidade) : '',
   cartao('oab', 'Inscrição', 'OAB/PR 96.864')
 ].join('');
+
+$('ano').textContent = hoje.getFullYear();
 
 // ---- rota ----
 const rota = () => { const c = location.hash === '#calculadora'; document.body.classList.toggle('calc', c); if (c) scrollTo(0,0); };
