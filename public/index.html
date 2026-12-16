@@ -143,8 +143,7 @@ input[type=text],input[type=email],input[type=tel],input[type=time],input[type=n
     <img class="foto" src="assets/leticia.jpg" alt="Letícia Pinheiro, advogada trabalhista" width="720" height="900" loading="lazy">
     <div>
       <h2 style="margin-top:-.15em">Sobre mim</h2>
-      <p class="lead">Sou Letícia Pinheiro, advogada trabalhista e professora universitária, inscrita na OAB/PR sob o nº 96.864. Atuo há 7 anos na advocacia trabalhista e atendo em Cascavel - PR.</p>
-      <p>Meu atendimento começa por uma escuta cuidadosa do seu caso e por uma explicação clara dos seus direitos, para que cada decisão seja tomada com informação.</p>
+      <p class="lead">Sou Letícia Pinheiro, advogada trabalhista e professora universitária, inscrita na OAB/PR sob o nº 96.864. Atuo há 7 anos na advocacia trabalhista, em Toledo - PR.</p>
     <div class="formacao">
       <h3>Minha formação</h3>
       <ul>
@@ -166,9 +165,7 @@ input[type=text],input[type=email],input[type=tel],input[type=time],input[type=n
 
   <section class="contato" id="contato"><div class="wrap dois">
     <div>
-      <h2>Fale comigo</h2>
-      <p>Para atendimento, você pode me encontrar pelos canais abaixo.</p>
-      <div class="acoes" id="botoesContato"></div>
+      <h2>Meu contato</h2>
     </div>
     <div class="lista" id="dadosContato"></div>
   </div></section>
@@ -253,11 +250,13 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>'
 const DIAS = ['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'];
 
 // ---- fase vigente ----
+const hm = m => { m = Math.round(m); const s = m<0?'-':''; m=Math.abs(m); return `${s}${Math.floor(m/60)}h${String(m%60).padStart(2,'0')}`; };
 const hoje = new Date(); const hojeStr = `${hoje.getFullYear()}-${String(hoje.getMonth()+1).padStart(2,'0')}-${String(hoje.getDate()).padStart(2,'0')}`;
 const fase = R.fases.filter(f => f.inicio <= hojeStr).pop();
+const LD = fase.limiteDiario ?? R.limiteDiario;
 const dataBR = s => s.split('-').reverse().join('/');
 $('fasesGrid').innerHTML = R.fases.slice(1).map(f => `<div class="fase ${f===fase?'atual':''}"><b>${f.limiteSemanal}h</b>por semana a partir de ${dataBR(f.inicio)}<br><small>${f===fase?'Em vigor hoje':'Próxima etapa'}</small></div>`).join('')
-  + `<div class="fase"><b>2 folgas</b>remuneradas por semana, uma preferencialmente no domingo</div><div class="fase"><b>${R.limiteDiario}h</b>de trabalho normal por dia, com até ${R.maxExtrasDia}h extras</div>`;
+  + `<div class="fase"><b>2 folgas</b>remuneradas por semana, uma preferencialmente no domingo</div><div class="fase"><b>${hm(LD*60)}</b>de trabalho normal por dia, com até ${R.maxExtrasDia}h extras</div>`;
 document.querySelectorAll('.atualizado').forEach(e => e.textContent = R.atualizadoEm);
 $('faseAtual').textContent = `${fase.limiteSemanal}h por semana e ${fase.folgasSemanais} folgas semanais`;
 
@@ -273,13 +272,12 @@ const AREAS = [
 $('areas').innerHTML = AREAS.map(([t,d]) => `<div class="area"><h3>${t}</h3><p>${d}</p></div>`).join('');
 
 // ---- contato ----
-const wa = C.whatsapp ? `https://wa.me/${C.whatsapp}?text=${encodeURIComponent('Olá! Vim pelo site e gostaria de agendar um atendimento.')}` : '';
-$('botoesContato').innerHTML = (wa ? `<a class="btn" href="${wa}" target="_blank" rel="noopener">Conversar no WhatsApp</a>` : '') + `<a class="btn sec" href="#calculadora">Usar o simulador</a>`;
+const wa = C.whatsapp ? `https://wa.me/${C.whatsapp}` : '';
 $('dadosContato').innerHTML = [
   C.whatsapp ? `<p>WhatsApp: <a href="${wa}" target="_blank" rel="noopener">${esc(C.whatsapp.replace(/^55(\d{2})(\d{5})(\d{4})$/,'($1) $2-$3'))}</a></p>` : '',
   C.email ? `<p>E-mail: <a href="mailto:${esc(C.email)}">${esc(C.email)}</a></p>` : '',
   C.instagram ? `<p>Instagram: <a href="https://instagram.com/${esc(C.instagram)}" target="_blank" rel="noopener">@${esc(C.instagram)}</a></p>` : '',
-  `<p>Atendimento: ${esc(C.cidade||'')}</p>`,
+  `<p>Cidade: ${esc(C.cidade||'')}</p>`,
   !C.instagram ? `<div class="preencher" style="color:#ead9e5">Instagram (opcional).</div>` : ''
 ].join('');
 
@@ -295,7 +293,6 @@ $('semIntervalo').addEventListener('change', e => { $('intIni').disabled = $('in
 if (!C.web3formsKey) $('demo').hidden = false;
 
 const min = v => { const [h,m] = v.split(':').map(Number); return h*60+m; };
-const hm = m => { m = Math.round(m); const s = m<0?'-':''; m=Math.abs(m); return `${s}${Math.floor(m/60)}h${String(m%60).padStart(2,'0')}`; };
 const segue = (a,b) => b < a ? b + 1440 : b; // trata virada da meia-noite
 
 function calcular(d) {
@@ -314,9 +311,9 @@ function calcular(d) {
   const exSem = semana - fase.limiteSemanal;
   add(exSem > 0.01 ? 'bad' : 'ok', `Jornada semanal: ${hm(semana*60)} (limite ${fase.limiteSemanal}h)`,
     exSem > 0.01 ? `Você trabalha ${hm(exSem*60)} acima do limite por semana, cerca de ${hm(exSem*60*R.semanasPorMes)} por mês. Pela lei, horas além do limite são tratadas como horas extras ou objeto de compensação.` : 'Dentro do limite semanal em vigor.');
-  const exDia = trab/60 - R.limiteDiario;
-  add(exDia > R.maxExtrasDia ? 'bad' : exDia > 0.01 ? 'info' : 'ok', `Jornada diária: ${hm(trab)} (normal até ${R.limiteDiario}h)`,
-    exDia > R.maxExtrasDia ? `Passa de ${R.limiteDiario + R.maxExtrasDia}h por dia, acima do máximo permitido mesmo com horas extras.` : exDia > 0.01 ? `${hm(exDia*60)} por dia acima de ${R.limiteDiario}h. A lei admite isso como hora extra ou compensação prevista em acordo ou convenção coletiva.` : 'Dentro do limite diário.');
+  const exDia = trab/60 - LD;
+  add(exDia > R.maxExtrasDia ? 'bad' : exDia > 0.01 ? 'info' : 'ok', `Jornada diária: ${hm(trab)} (normal até ${hm(LD*60)})`,
+    exDia > R.maxExtrasDia ? `Passa de ${hm((LD + R.maxExtrasDia)*60)} por dia, acima do máximo permitido mesmo com horas extras.` : exDia > 0.01 ? `${hm(exDia*60)} por dia acima de ${hm(LD*60)}. A lei admite isso como hora extra ou compensação prevista em acordo ou convenção coletiva.` : 'Dentro do limite diário.');
   add(folgas < fase.folgasSemanais ? 'bad' : 'ok', `Folgas na semana: ${folgas}`,
     folgas < fase.folgasSemanais ? `A regra atual garante ${fase.folgasSemanais} folgas remuneradas por semana. Você tem ${folgas}.` : 'Você tem as folgas semanais garantidas pela nova regra.');
   const ri = R.intervalo.find(r => trab/60 > r.jornadaAcimaDe);

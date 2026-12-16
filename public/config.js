@@ -11,5 +11,5 @@ window.CONFIG = {
   whatsapp: "5545999099396",          // só números com DDI e DDD, ex.: "5541999999999"
   instagram: "lepinheiroadv",         // ex.: "leticiapinheiro.adv"
   email: "",             // e-mail público do escritório
-  cidade: "Cascavel - PR"       // cidade de atendimento
+  cidade: "Toledo - PR"         // cidade
 };

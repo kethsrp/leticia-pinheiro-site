@@ -7,7 +7,7 @@
  * Base pesquisada em 16/12/2026:
  *  - Emenda Constitucional que pôs fim à escala 6x1 (origem: PEC 221/2019),
  *    promulgada em 16/10/2026. Jornada cai em fases: 42h semanais a partir de
- *    16/12/2026 e 40h semanais a partir de 16/12/2027, com 8h diárias e duas
+ *    16/12/2026 (8h24 diárias) e 40h semanais a partir de 16/12/2027 (8h diárias), com duas
  *    folgas remuneradas por semana, uma preferencialmente aos domingos.
  *  - CLT art. 59 (até 2h extras por dia), art. 66 (11h entre jornadas),
  *    art. 71 (intervalo intrajornada), art. 73 (trabalho noturno),
@@ -20,12 +20,12 @@ window.REGRAS = {
 
   // Fases da jornada semanal máxima. A calculadora usa a fase da data de hoje.
   fases: [
-    { inicio: "1988-10-05", limiteSemanal: 44, folgasSemanais: 1, nome: "Regra anterior (44h, escala 6x1 permitida)" },
-    { inicio: "2026-12-16", limiteSemanal: 42, folgasSemanais: 2, nome: "Fase 1 da nova regra 5x2 (42h semanais)" },
-    { inicio: "2027-12-16", limiteSemanal: 40, folgasSemanais: 2, nome: "Fase 2 da nova regra 5x2 (40h semanais)" }
+    { inicio: "1988-10-05", limiteSemanal: 44, limiteDiario: 8, folgasSemanais: 1, nome: "Regra anterior (44h, escala 6x1 permitida)" },
+    { inicio: "2026-12-16", limiteSemanal: 42, limiteDiario: 8.4, folgasSemanais: 2, nome: "Fase 1 da nova regra 5x2 (42h semanais)" },
+    { inicio: "2027-12-16", limiteSemanal: 40, limiteDiario: 8, folgasSemanais: 2, nome: "Fase 2 da nova regra 5x2 (40h semanais)" }
   ],
 
-  limiteDiario: 8,            // horas normais por dia
+  limiteDiario: 8,            // padrão, usado se a fase não definir o seu (8.4 = 8h24min)
   maxExtrasDia: 2,            // CLT art. 59
   interjornadaMin: 11,        // horas de descanso entre um dia e outro (art. 66)
 
