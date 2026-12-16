@@ -1,39 +1,19 @@
-# Site Letícia Pinheiro: como colocar no ar
+# Letícia Pinheiro | Advogada Trabalhista
 
-## Arquivos
-- `index.html`: o site inteiro (landing page + calculadora em `#calculadora`).
-- `regras.js`: **todas as regras da calculadora**. Quando a lei mudar, edite só este arquivo (datas das fases, limites de horas, textos).
-- `config.js`: chave de e-mail dos leads, WhatsApp, Instagram, e-mail público e cidade.
-- `assets/logo.jpg`: a arte enviada.
+Site institucional da advogada trabalhista Letícia Pinheiro (OAB/PR 96.864), com conteúdo informativo sobre a nova jornada de trabalho e um simulador de jornada conforme a escala 5x2.
 
-## 1. Receber os leads no seu e-mail (grátis)
-1. Acesse https://web3forms.com, digite o e-mail que deve receber os cadastros e clique em "Create Access Key".
-2. Copie a chave que chega no e-mail e cole em `config.js` no campo `web3formsKey`.
-3. Pronto: cada cálculo envia um e-mail com nome, WhatsApp, horários, dias, sexo, o resultado completo e se a pessoa quer entrar no grupo de WhatsApp / receber atualizações.
-- Plano grátis do Web3Forms: 250 envios por mês. Se passar disso, o plano pago custa cerca de US$ 8/mês.
+## O que o site tem
+- Apresentação da advogada, formação e áreas de atuação.
+- Seção informativa sobre a mudança da jornada (fim da escala 6x1).
+- Simulador de jornada 5x2: compara o horário informado com os limites legais de jornada diária e semanal, folgas semanais, intervalo, descanso entre jornadas, trabalho noturno e folgas aos domingos.
 
-## 2. Hospedar (opções mais baratas que a HostGator)
-| Opção | Custo hospedagem | Observação |
-|---|---|---|
-| **Cloudflare Pages** (recomendada) | R$ 0 | Arrasta a pasta no painel, HTTPS grátis, muito rápido no Brasil |
-| Netlify | R$ 0 | Também arrasta e solta (app.netlify.com/drop) |
-| Vercel | R$ 0 | Ótima, mas pensada para projetos com código |
-| HostGator (plano P) | ~R$ 15 a 30/mês após a promoção | Cobra anual adiantado; necessária só se quiser e-mail @dominio dela no mesmo pacote |
+## Estrutura
+- `index.html`: página inicial e simulador (`#calculadora`).
+- `regras.js`: regras usadas pelo simulador (limites, datas das fases, textos). As regras ficam separadas do código para facilitar a atualização quando a legislação mudar.
+- `config.js`: configurações do site (contatos e envio do formulário).
+- `assets/`: imagens.
 
-**Domínio:** registre `.adv.br` ou `.com.br` no Registro.br (cerca de R$ 40/ano). O `.adv.br` é exclusivo para advogados e reforça a credibilidade.
+Site estático em HTML, CSS e JavaScript, sem dependências nem etapa de build.
 
-**Custo total estimado:** cerca de R$ 40 por ano (só o domínio).
-
-### Passo a passo Cloudflare Pages
-1. Crie conta grátis em dash.cloudflare.com.
-2. Workers & Pages → Create → Pages → "Upload assets" → arraste a pasta `site`.
-3. Em "Custom domains", adicione o domínio do Registro.br e siga as instruções de DNS.
-
-## 3. O que ainda falta da advogada
-- Foto profissional e mini bio real (formação, especializações, tempo de atuação).
-- WhatsApp, e-mail público, Instagram, endereço/cidade de atendimento.
-- E-mail que vai receber os leads (para gerar a chave do Web3Forms).
-
-## Observações jurídicas
-- Regras pesquisadas em 16/12/2026: EC do fim da escala 6x1 promulgada em 16/10/2026; 42h semanais a partir de 16/12/2026, 40h a partir de 16/12/2027; 8h diárias; 2 folgas semanais remuneradas. Confira com a advogada antes de publicar e acompanhe decisões do STF e portarias do MTE.
-- Textos seguem o Provimento 205/2021 da OAB: informativos, sem promessa de resultado ou valores.
+## Aviso
+O simulador tem caráter exclusivamente informativo e não substitui a análise individual de cada caso. O conteúdo observa o Código de Ética e Disciplina da OAB e o Provimento 205/2021.
