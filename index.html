@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Letícia Pinheiro | Advogada Trabalhista</title>
+<meta name="claude:search" content="Site de advogada trabalhista em roxo profundo e dourado, com apresentação, áreas de atuação e contato. Destaque para uma calculadora de jornada que confere se o horário de trabalho respeita a nova escala 5x2, com formulário de entrada e resultado detalhado.">
+<meta name="description" content="Letícia Pinheiro, advogada trabalhista e professora universitária (OAB/PR 96.864). Conteúdo informativo e simulador de jornada conforme a nova regra 5x2.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--roxo:#4d0243;--roxo2:#3a0133;--ouro:#c9a063;--ouro2:#e3c48d;
+--bg:light-dark(#fbf8f4,#1c0a19);--card:light-dark(#fff,#2a1026);--ink:light-dark(#2a1427,#f3e9ef);--muted:light-dark(#6d5a69,#c4b0bf);
+--line:light-dark(#e8dde4,#4a2443);--ok:light-dark(#1d7a4c,#6fd3a0);--bad:light-dark(#b3261e,#ff8a80);--warn:light-dark(#8a5a00,#f2c46b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Montserrat,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;line-height:1.08;margin:0 0 .4em;font-weight:600}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(30px,4vw,44px)}h3{font-size:24px}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:10;background:var(--roxo);color:#f6ead8;border-bottom:1px solid #6b1a60}
+header .wrap{display:flex;align-items:center;gap:16px;min-height:64px;flex-wrap:wrap}
+.marca{font-family:"Cormorant Garamond",serif;font-size:24px;font-weight:600;color:var(--ouro2);text-decoration:none;margin-right:auto}
+nav{display:flex;gap:4px;flex-wrap:wrap;align-items:center}
+nav a{text-decoration:none;padding:10px 12px;border-radius:8px;font-size:15px}
+nav a:hover,nav a:focus-visible{background:#ffffff1a}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:999px;border:0;background:var(--ouro);color:#2b0126;font:600 16px Montserrat,sans-serif;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--ouro2)}
+.btn.sec{background:transparent;color:inherit;border:1.5px solid currentColor}
+nav .btn{min-height:44px;padding:0 18px;margin-left:6px}
+:focus-visible{outline:3px solid var(--ouro);outline-offset:2px}
+.hero{background:var(--roxo);color:#f6ead8}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:center;padding-block:56px 64px}
+.hero img{width:100%;height:auto;display:block;border-radius:6px}
+.hero h1{color:#fff}
+.hero p{font-size:18px;max-width:34em;color:#ead9e5}
+.acoes{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.fases{background:var(--roxo2);color:#f6ead8;padding:48px 0}
+.fases .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.fase{border-top:2px solid #ffffff33;padding-top:14px}
+.fase.atual{border-color:var(--ouro)}
+.fase b{display:block;font:600 40px "Cormorant Garamond",serif;color:var(--ouro2)}
+.fase small{color:#d6c2d0}
+section{padding:64px 0}
+.dois{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:40px;align-items:start}
+.lead{font-size:18px;color:var(--muted);max-width:40em}
+.areas{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:24px}
+.area{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px}
+.area h3{color:var(--roxo);font-size:22px}
+[data-theme=dark] .area h3{color:var(--ouro2)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .area h3{color:var(--ouro2)}}
+.sobre{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:48px;align-items:stretch}
+.foto{width:100%;height:100%;object-fit:cover;object-position:50% 20%;display:block;border-radius:14px;box-shadow:0 0 0 1px var(--ouro),0 24px 48px -24px #2b012680}
+.sobre .formacao{margin:24px 0 0}
+@media(max-width:760px){.sobre{grid-template-columns:minmax(0,1fr);gap:28px}.foto{max-width:420px;height:auto}}
+.formacao{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px}
+.formacao ul{list-style:none;padding:0;margin:0}
+.formacao li{padding:12px 0;border-top:1px solid var(--line)}
+.formacao li:first-child{border-top:0}
+.formacao b{color:var(--roxo)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .formacao b{color:var(--ouro2)}}[data-theme=dark] .formacao b{color:var(--ouro2)}
+.preencher{border:1.5px dashed var(--ouro);border-radius:10px;padding:14px 16px;color:var(--muted);font-size:15px}
+.preencher::before{content:"A preencher: ";font-weight:600;color:var(--ouro)}
+.contato{background:var(--roxo);color:#f6ead8}
+.contato .lista p{margin:.3em 0}
+footer{background:#2b0126;color:#cdb9c8;font-size:14px;padding:32px 0}
+footer p{margin:.4em 0;max-width:70em}
+/* calculadora */
+#calc{display:none}
+body.calc #calc{display:block}body.calc #landing{display:none}
+.calc-topo{background:var(--roxo);color:#f6ead8;padding:40px 0 32px}
+.calc-topo p{max-width:44em;color:#ead9e5}
+.calc-corpo{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;padding-block:32px 64px;align-items:start}
+form,.painel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px}
+fieldset{border:0;padding:0;margin:0 0 24px}
+legend{font:600 24px "Cormorant Garamond",serif;margin-bottom:12px;padding:0}
+.campos{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px}
+label{display:block;font-size:14px;font-weight:500}
+input[type=text],input[type=email],input[type=tel],input[type=time],input[type=number],select{display:block;width:100%;margin-top:6px;min-height:46px;padding:8px 12px;font:16px Montserrat,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px}
+.opcoes{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.chip{position:relative}
+.chip input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.chip span{display:inline-flex;align-items:center;justify-content:center;min-width:52px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:999px;font-size:15px;background:var(--bg)}
+.chip input:checked+span{background:var(--roxo);color:#fff;border-color:var(--roxo)}
+.chip input:focus-visible+span{outline:3px solid var(--ouro);outline-offset:2px}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:14px;font-weight:400;margin-top:10px}
+.check input{width:22px;height:22px;flex:none;margin-top:1px;accent-color:var(--roxo)}
+.erro{color:var(--bad);font-size:14px;min-height:1.4em;margin:8px 0}
+.nota{font-size:13px;color:var(--muted)}
+.veredito{border-radius:12px;padding:18px 20px;margin-bottom:18px;color:#fff}
+.veredito.neutro{background:var(--roxo)}
+.veredito h3{margin:0 0 4px;color:#fff;font-size:28px}
+.numeros{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:18px}
+.numeros div{background:var(--bg);border-radius:10px;padding:12px}
+.numeros b{display:block;font:600 30px "Cormorant Garamond",serif}
+.numeros small{font-size:13px;color:var(--muted)}
+.itens{list-style:none;padding:0;margin:0 0 18px}
+.itens li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:8px;padding:12px 0;border-top:1px solid var(--line)}
+.itens i{font-style:normal;font-weight:700;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:14px}
+.itens .ok i{background:var(--ok)}.itens .bad i{background:var(--bad)}.itens .info i{background:var(--warn)}
+.itens p{margin:2px 0 0;font-size:14px;color:var(--muted)}
+.consent{border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:6px 16px 16px}
+.vazio{color:var(--muted)}
+.aviso{font-size:13px;color:var(--muted);margin-top:16px}
+.demo{background:light-dark(#fff4dc,#3b2a0a);border:1px solid var(--ouro);border-radius:10px;padding:10px 14px;font-size:14px;margin-bottom:16px}
+@media(max-width:860px){.hero .wrap,.calc-corpo{grid-template-columns:minmax(0,1fr)}.hero .wrap{padding-block:32px 40px;gap:24px}}
+@media(max-width:600px){nav a:not(.btn){padding:8px;font-size:14px}.numeros b{font-size:24px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="marca" href="#inicio">Letícia Pinheiro</a>
+  <nav>
+    <a href="#sobre">Sobre</a><a href="#atuacao">Atuação</a><a href="#contato">Contato</a>
+    <a class="btn" href="#calculadora">Simulador 5x2</a>
+  </nav>
+</div></header>
+
+<main id="landing">
+  <div class="hero" id="inicio"><div class="wrap">
+    <img src="assets/logo.jpg" alt="Letícia Pinheiro, Advogada Trabalhista" width="1600" height="608">
+    <div>
+      <h1>Escala 5x2: entenda o que mudou na jornada de trabalho</h1>
+      <p>Desde 16 de dezembro de 2026, a jornada máxima passou a ser de 42 horas por semana, com duas folgas semanais. Preparei este simulador para você comparar o seu horário com os limites previstos em lei.</p>
+      <div class="acoes">
+        <a class="btn" href="#calculadora">Simular minha jornada</a>
+        <a class="btn sec" href="#o-que-mudou">Ler sobre a mudança</a>
+      </div>
+    </div>
+  </div></div>
+
+  <div class="fases" id="o-que-mudou"><div class="wrap">
+    <h2>O que mudou na jornada de trabalho</h2>
+    <div class="grid" id="fasesGrid"></div>
+    <p class="nota" style="color:#d6c2d0;margin-top:18px">Regras atualizadas em <span class="atualizado"></span>. A redução é feita sem diminuição do salário.</p>
+  </div></div>
+
+  <section id="sobre"><div class="wrap sobre">
+    <img class="foto" src="assets/leticia.jpg" alt="Letícia Pinheiro, advogada trabalhista" width="720" height="900" loading="lazy">
+    <div>
+      <h2 style="margin-top:-.15em">Sobre mim</h2>
+      <p class="lead">Sou Letícia Pinheiro, advogada trabalhista e professora universitária, inscrita na OAB/PR sob o nº 96.864. Atuo há 7 anos na advocacia trabalhista e atendo em Cascavel - PR.</p>
+      <p>Meu atendimento começa por uma escuta cuidadosa do seu caso e por uma explicação clara dos seus direitos, para que cada decisão seja tomada com informação.</p>
+    <div class="formacao">
+      <h3>Minha formação</h3>
+      <ul>
+        <li><b>Mestre</b> em Direito Processual e Cidadania</li>
+        <li><b>Pós-graduada</b> em Direito e Processo do Trabalho</li>
+        <li><b>Pós-graduada</b> em Direito do Trabalho e Previdenciário, com foco em Acidente de Trabalho</li>
+        <li><b>Pós-graduada</b> em Direito Empresarial</li>
+        <li><b>Pós-graduada</b> em Advocacia Extrajudicial</li>
+      </ul>
+    </div>
+    </div>
+  </div></section>
+
+  <section id="atuacao" style="padding-top:0"><div class="wrap">
+    <h2>Áreas de atuação</h2>
+    <p class="lead">Atuo na orientação e no acompanhamento de questões trabalhistas do dia a dia.</p>
+    <div class="areas" id="areas"></div>
+  </div></section>
+
+  <section class="contato" id="contato"><div class="wrap dois">
+    <div>
+      <h2>Fale comigo</h2>
+      <p>Para atendimento, você pode me encontrar pelos canais abaixo.</p>
+      <div class="acoes" id="botoesContato"></div>
+    </div>
+    <div class="lista" id="dadosContato"></div>
+  </div></section>
+</main>
+
+<main id="calc">
+  <div class="calc-topo"><div class="wrap">
+    <h1>Simulador de jornada 5x2</h1>
+    <p>Ferramenta informativa. Preencha seus dados e os horários de um dia normal de trabalho. O simulador compara jornada diária e semanal, folgas, intervalo e descanso aos domingos com base nas regras em vigor hoje (<span id="faseAtual"></span>).</p>
+  </div></div>
+  <div class="wrap calc-corpo">
+    <form id="form" novalidate>
+      <div class="demo" id="demo" hidden>Modo demonstração: os dados não são enviados enquanto a chave de e-mail não for configurada.</div>
+      <fieldset>
+        <legend>Seus dados</legend>
+        <div class="campos">
+          <label>Nome completo<input type="text" id="nome" autocomplete="name" required></label>
+          <label>Telefone (WhatsApp)<input type="tel" id="telefone" autocomplete="tel" inputmode="tel" placeholder="(41) 99999-9999" required></label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Seu horário em um dia normal</legend>
+        <div class="campos">
+          <label>Começo a trabalhar<input type="time" id="entrada" value="08:00" required></label>
+          <label>Saio para o intervalo<input type="time" id="intIni" value="12:00"></label>
+          <label>Volto do intervalo<input type="time" id="intFim" value="13:00"></label>
+          <label>Saio do trabalho<input type="time" id="saida" value="18:00" required></label>
+        </div>
+        <label class="check"><input type="checkbox" id="semIntervalo"> Não tenho intervalo</label>
+        <div style="margin-top:16px"><label>Esse horário se repete o mês inteiro?</label>
+          <div class="opcoes">
+            <label class="chip"><input type="radio" name="repete" value="sim" checked><span>Sim</span></label>
+            <label class="chip"><input type="radio" name="repete" value="nao"><span>Não, varia</span></label>
+          </div>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Dias e folgas</legend>
+        <label>Dias da semana em que trabalho</label>
+        <div class="opcoes" id="dias"></div>
+        <div id="boxDomingo" hidden style="margin-top:16px">
+          <label>Quantos domingos de folga você tem por mês?
+            <select id="domFolga"><option value="0">Nenhum</option><option value="1">1</option><option value="2" selected>2</option><option value="3">3 ou mais</option></select>
+          </label>
+        </div>
+        <div style="margin-top:16px"><label>Sexo</label>
+          <div class="opcoes">
+            <label class="chip"><input type="radio" name="sexo" value="Feminino"><span>Feminino</span></label>
+            <label class="chip"><input type="radio" name="sexo" value="Masculino"><span>Masculino</span></label>
+          </div>
+          <p class="nota">Perguntamos porque a CLT tem uma regra própria de folga aos domingos para mulheres.</p>
+        </div>
+      </fieldset>
+      <div class="consent">
+        <label class="check"><input type="checkbox" id="lgpd"> Autorizo o uso dos meus dados para gerar este cálculo e para fins estatísticos, conforme a Lei Geral de Proteção de Dados (Lei 13.709/2018). Posso pedir a exclusão a qualquer momento. (obrigatório)</label>
+        <label class="check"><input type="checkbox" id="optin"> Quero receber atualizações e participar do grupo de WhatsApp com informações sobre direitos trabalhistas. (opcional)</label>
+      </div>
+      <p class="erro" id="erro" role="alert"></p>
+      <button class="btn" type="submit" style="width:100%">Ver meu resultado</button>
+    </form>
+
+    <div class="painel" id="resultado" aria-live="polite">
+      <h3>Seu resultado aparece aqui</h3>
+      <p class="vazio">Preencha o formulário ao lado. Nada é cobrado e o resultado sai na hora.</p>
+    </div>
+  </div>
+</main>
+
+<footer><div class="wrap">
+  <p><b>Letícia Pinheiro</b> · Advogada Trabalhista · OAB/PR 96.864</p>
+  <p>O simulador não substitui a análise individual do caso por advogado. Convenções e acordos coletivos, escalas especiais (como 12x36) e regras de cada categoria podem alterar o resultado. Conteúdo de caráter exclusivamente informativo, nos termos do Código de Ética e Disciplina e do Provimento 205/2021 do Conselho Federal da OAB.</p>
+  <p>Seus dados são tratados conforme a LGPD, usados para o cálculo e para fins estatísticos e, se você autorizar, para o envio de atualizações pelo WhatsApp. Para pedir a exclusão, entre em contato pelos canais acima.</p>
+</div></footer>
+
+<script src="regras.js"></script>
+<script src="config.js"></script>
+<script>
+{
+const R = window.REGRAS, C = window.CONFIG || {};
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const DIAS = ['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'];
+
+// ---- fase vigente ----
+const hoje = new Date(); const hojeStr = `${hoje.getFullYear()}-${String(hoje.getMonth()+1).padStart(2,'0')}-${String(hoje.getDate()).padStart(2,'0')}`;
+const fase = R.fases.filter(f => f.inicio <= hojeStr).pop();
+const dataBR = s => s.split('-').reverse().join('/');
+$('fasesGrid').innerHTML = R.fases.slice(1).map(f => `<div class="fase ${f===fase?'atual':''}"><b>${f.limiteSemanal}h</b>por semana a partir de ${dataBR(f.inicio)}<br><small>${f===fase?'Em vigor hoje':'Próxima etapa'}</small></div>`).join('')
+  + `<div class="fase"><b>2 folgas</b>remuneradas por semana, uma preferencialmente no domingo</div><div class="fase"><b>${R.limiteDiario}h</b>de trabalho normal por dia, com até ${R.maxExtrasDia}h extras</div>`;
+document.querySelectorAll('.atualizado').forEach(e => e.textContent = R.atualizadoEm);
+$('faseAtual').textContent = `${fase.limiteSemanal}h por semana e ${fase.folgasSemanais} folgas semanais`;
+
+// ---- áreas ----
+const AREAS = [
+  ['Jornada e horas extras','Escalas, banco de horas, intervalo, trabalho noturno e adequação à regra 5x2.'],
+  ['Rescisão do contrato','Conferência de verbas rescisórias, aviso prévio, FGTS e multa.'],
+  ['Vínculo de emprego','Reconhecimento de vínculo e registro em carteira.'],
+  ['Saúde e segurança','Insalubridade, periculosidade, acidente e doença do trabalho.'],
+  ['Assédio no trabalho','Orientação em casos de assédio moral ou sexual e discriminação.'],
+  ['Direitos da trabalhadora','Gestação, estabilidade, licença-maternidade e amamentação.']
+];
+$('areas').innerHTML = AREAS.map(([t,d]) => `<div class="area"><h3>${t}</h3><p>${d}</p></div>`).join('');
+
+// ---- contato ----
+const wa = C.whatsapp ? `https://wa.me/${C.whatsapp}?text=${encodeURIComponent('Olá! Vim pelo site e gostaria de agendar um atendimento.')}` : '';
+$('botoesContato').innerHTML = (wa ? `<a class="btn" href="${wa}" target="_blank" rel="noopener">Conversar no WhatsApp</a>` : '') + `<a class="btn sec" href="#calculadora">Usar o simulador</a>`;
+$('dadosContato').innerHTML = [
+  C.whatsapp ? `<p>WhatsApp: <a href="${wa}" target="_blank" rel="noopener">${esc(C.whatsapp.replace(/^55(\d{2})(\d{5})(\d{4})$/,'($1) $2-$3'))}</a></p>` : '',
+  C.email ? `<p>E-mail: <a href="mailto:${esc(C.email)}">${esc(C.email)}</a></p>` : '',
+  C.instagram ? `<p>Instagram: <a href="https://instagram.com/${esc(C.instagram)}" target="_blank" rel="noopener">@${esc(C.instagram)}</a></p>` : '',
+  `<p>Atendimento: ${esc(C.cidade||'')}</p>`,
+  !C.instagram ? `<div class="preencher" style="color:#ead9e5">Instagram (opcional).</div>` : ''
+].join('');
+
+// ---- rota ----
+const rota = () => { const c = location.hash === '#calculadora'; document.body.classList.toggle('calc', c); if (c) scrollTo(0,0); };
+addEventListener('hashchange', rota); rota();
+
+// ---- formulário ----
+$('dias').innerHTML = DIAS.map((d,i) => `<label class="chip"><input type="checkbox" name="dia" value="${i}" ${i<5?'checked':''}><span>${d}</span></label>`).join('');
+const diasSel = () => [...document.querySelectorAll('input[name=dia]:checked')].map(i => +i.value);
+$('dias').addEventListener('change', () => { $('boxDomingo').hidden = !diasSel().includes(6); });
+$('semIntervalo').addEventListener('change', e => { $('intIni').disabled = $('intFim').disabled = e.target.checked; });
+if (!C.web3formsKey) $('demo').hidden = false;
+
+const min = v => { const [h,m] = v.split(':').map(Number); return h*60+m; };
+const hm = m => { m = Math.round(m); const s = m<0?'-':''; m=Math.abs(m); return `${s}${Math.floor(m/60)}h${String(m%60).padStart(2,'0')}`; };
+const segue = (a,b) => b < a ? b + 1440 : b; // trata virada da meia-noite
+
+function calcular(d) {
+  const e = min(d.entrada); let s;
+  let segs;
+  if (d.semIntervalo) { s = segue(e, min(d.saida)); segs = [[e,s]]; }
+  else { const i1 = segue(e, min(d.intIni)), i2 = segue(i1, min(d.intFim)); s = segue(i2, min(d.saida)); segs = [[e,i1],[i2,s]]; }
+  const trab = segs.reduce((t,[a,b]) => t + b - a, 0);
+  const intervalo = d.semIntervalo ? 0 : segs[1][0] - segs[0][1];
+  const nDias = d.dias.length, semana = trab * nDias / 60, folgas = 7 - nDias;
+  let noturno = 0; segs.forEach(([a,b]) => { for (let m=a; m<b; m++) { const x = m % 1440; if (x >= min(R.noturno.inicio) || x < min(R.noturno.fim)) noturno++; } });
+  const descanso = 1440 - (s - e);
+  const itens = [];
+  const add = (st, t, p) => itens.push({st, t, p});
+
+  const exSem = semana - fase.limiteSemanal;
+  add(exSem > 0.01 ? 'bad' : 'ok', `Jornada semanal: ${hm(semana*60)} (limite ${fase.limiteSemanal}h)`,
+    exSem > 0.01 ? `Você trabalha ${hm(exSem*60)} acima do limite por semana, cerca de ${hm(exSem*60*R.semanasPorMes)} por mês. Pela lei, horas além do limite são tratadas como horas extras ou objeto de compensação.` : 'Dentro do limite semanal em vigor.');
+  const exDia = trab/60 - R.limiteDiario;
+  add(exDia > R.maxExtrasDia ? 'bad' : exDia > 0.01 ? 'info' : 'ok', `Jornada diária: ${hm(trab)} (normal até ${R.limiteDiario}h)`,
+    exDia > R.maxExtrasDia ? `Passa de ${R.limiteDiario + R.maxExtrasDia}h por dia, acima do máximo permitido mesmo com horas extras.` : exDia > 0.01 ? `${hm(exDia*60)} por dia acima de ${R.limiteDiario}h. A lei admite isso como hora extra ou compensação prevista em acordo ou convenção coletiva.` : 'Dentro do limite diário.');
+  add(folgas < fase.folgasSemanais ? 'bad' : 'ok', `Folgas na semana: ${folgas}`,
+    folgas < fase.folgasSemanais ? `A regra atual garante ${fase.folgasSemanais} folgas remuneradas por semana. Você tem ${folgas}.` : 'Você tem as folgas semanais garantidas pela nova regra.');
+  const ri = R.intervalo.find(r => trab/60 > r.jornadaAcimaDe);
+  if (ri) { const falta = intervalo < ri.minimoMin, excesso = ri.maximoMin && intervalo > ri.maximoMin;
+    add(falta || excesso ? 'bad' : 'ok', `Intervalo: ${hm(intervalo)}`, falta ? `${ri.texto}` : excesso ? `${ri.texto} Intervalo maior que 2h só vale com acordo escrito.` : 'Intervalo dentro da regra.'); }
+  add(descanso < R.interjornadaMin*60 ? 'bad' : 'ok', `Descanso entre um dia e outro: ${hm(descanso)}`,
+    descanso < R.interjornadaMin*60 ? `A CLT exige pelo menos ${R.interjornadaMin}h de descanso entre jornadas.` : `Acima das ${R.interjornadaMin}h mínimas.`);
+  if (d.dias.includes(6)) {
+    if (d.sexo === 'Feminino') add(d.domFolga < R.domingoMulheres.folgasPorMes ? 'bad' : 'ok', `Domingos de folga no mês: ${d.domFolga >= 3 ? '3 ou mais' : d.domFolga}`, R.domingoMulheres.texto);
+    else add(d.domFolga < 1 ? 'bad' : 'info', `Domingos de folga no mês: ${d.domFolga >= 3 ? '3 ou mais' : d.domFolga}`, R.domingoGeral.texto);
+  }
+  if (noturno > 0) add('info', `Trabalho noturno: ${hm(noturno)} por dia`, R.noturno.texto);
+  if (d.repete === 'nao') add('info', 'Horário variável', 'Como seu horário muda ao longo do mês, este resultado considera apenas o dia informado. Para uma visão completa, seria necessário considerar todos os dias do mês.');
+  const problemas = itens.filter(i => i.st === 'bad').length;
+  return { trab, semana, folgas, intervalo, itens, problemas };
+}
+
+let ultimo = null;
+function mostrar(d, r) {
+  $('resultado').innerHTML = `
+    <div class="veredito neutro"><h3>${r.problemas ? `${r.problemas} ${r.problemas>1?'itens diferentes':'item diferente'} dos limites legais` : 'Horário compatível com os limites legais'}</h3>
+    <span>${esc(d.nome.split(' ')[0])}, veja a comparação abaixo.</span></div>
+    <div class="numeros"><div><b>${hm(r.trab)}</b><small>por dia</small></div><div><b>${hm(r.semana*60)}</b><small>por semana</small></div><div><b>${r.folgas}</b><small>folgas na semana</small></div></div>
+    <ul class="itens">${r.itens.map(i => `<li class="${i.st}"><i>${i.st==='ok'?'✓':i.st==='bad'?'!':'i'}</i><div><b>${esc(i.t)}</b><p>${esc(i.p)}</p></div></li>`).join('')}</ul>
+    <p class="aviso">Simulação informativa, não é consulta nem parecer jurídico. Calculada com as regras atualizadas em ${R.atualizadoEm}. Não substitui a análise do seu caso, que pode envolver convenção coletiva, escala especial e outras regras da sua categoria.</p>`;
+  $('resultado').scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start'});
+}
+
+async function enviar(assunto, d, r) {
+  if (!C.web3formsKey) return false;
+  const corpo = {
+    access_key: C.web3formsKey, subject: `${assunto} | ${d.nome}`, from_name: 'Calculadora 5x2 - Site Letícia Pinheiro',
+    Nome: d.nome, WhatsApp: d.telefone, Sexo: d.sexo,
+    Horario: d.semIntervalo ? `${d.entrada} às ${d.saida} (sem intervalo)` : `${d.entrada} às ${d.intIni} / ${d.intFim} às ${d.saida}`,
+    'Dias trabalhados': d.dias.map(i => DIAS[i]).join(', '), 'Domingos de folga/mês': d.dias.includes(6) ? d.domFolga : '-',
+    'Repete o mês todo': d.repete, 'Jornada diária': hm(r.trab), 'Jornada semanal': hm(r.semana*60), 'Pontos de atenção': r.problemas,
+    Detalhes: r.itens.map(i => `[${i.st==='ok'?'OK':i.st==='bad'?'ATENÇÃO':'INFO'}] ${i.t} - ${i.p}`).join('\n'),
+    'Quer atualizações / grupo de WhatsApp': d.optin ? 'SIM' : 'Não', 'Autorizou uso estatístico (LGPD)': 'Sim', 'Regra aplicada': `${fase.nome} (atualizada em ${R.atualizadoEm})`
+  };
+  try { const res = await fetch('https://api.web3forms.com/submit', {method:'POST', headers:{'Content-Type':'application/json',Accept:'application/json'}, body: JSON.stringify(corpo)}); return res.ok; }
+  catch { return false; }
+}
+
+$('form').addEventListener('submit', ev => {
+  ev.preventDefault();
+  const d = {
+    nome: $('nome').value.trim(), telefone: $('telefone').value.trim(), optin: $('optin').checked,
+    entrada: $('entrada').value, intIni: $('intIni').value, intFim: $('intFim').value, saida: $('saida').value,
+    semIntervalo: $('semIntervalo').checked, repete: document.querySelector('input[name=repete]:checked').value,
+    sexo: (document.querySelector('input[name=sexo]:checked')||{}).value, dias: diasSel(), domFolga: +$('domFolga').value
+  };
+  const falta = [];
+  if (d.nome.length < 3) falta.push('nome');
+  if (d.telefone.replace(/\D/g,'').length < 10) falta.push('telefone com DDD');
+  if (!d.entrada || !d.saida || (!d.semIntervalo && (!d.intIni || !d.intFim))) falta.push('todos os horários');
+  if (!d.dias.length) falta.push('dias trabalhados');
+  if (!d.sexo) falta.push('sexo');
+  if (!$('lgpd').checked) falta.push('autorização de uso dos dados (LGPD)');
+  $('erro').textContent = falta.length ? `Falta preencher: ${falta.join(', ')}.` : '';
+  if (falta.length) return;
+  const r = calcular(d); ultimo = {d, r};
+  mostrar(d, r);
+  enviar('Novo cálculo de jornada', d, r);
+});
+}
+</script>
+</body>
+</html>
