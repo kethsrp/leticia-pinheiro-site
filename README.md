@@ -8,10 +8,11 @@ Site institucional da advogada trabalhista Letícia Pinheiro (OAB/PR 96.864), co
 - Simulador de jornada 5x2: compara o horário informado com os limites legais de jornada diária e semanal, folgas semanais, intervalo, descanso entre jornadas, trabalho noturno e folgas aos domingos.
 
 ## Estrutura
-- `index.html`: página inicial e simulador (`#calculadora`).
-- `regras.js`: regras usadas pelo simulador (limites, datas das fases, textos). As regras ficam separadas do código para facilitar a atualização quando a legislação mudar.
-- `config.js`: configurações do site (contatos e envio do formulário).
-- `assets/`: imagens.
+- `public/index.html`: página inicial e simulador (`#calculadora`).
+- `public/regras.js`: regras usadas pelo simulador (limites, datas das fases, textos). As regras ficam separadas do código para facilitar a atualização quando a legislação mudar.
+- `public/config.js`: configurações do site (contatos e envio do formulário).
+- `public/assets/`: imagens.
+- `wrangler.jsonc`: configuração de publicação na Cloudflare.
 
 Site estático em HTML, CSS e JavaScript, sem dependências nem etapa de build.
 
