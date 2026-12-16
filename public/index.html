@@ -65,8 +65,17 @@ section{padding:64px 0}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .formacao b{color:var(--ouro2)}}[data-theme=dark] .formacao b{color:var(--ouro2)}
 .preencher{border:1.5px dashed var(--ouro);border-radius:10px;padding:14px 16px;color:var(--muted);font-size:15px}
 .preencher::before{content:"A preencher: ";font-weight:600;color:var(--ouro)}
-.contato{background:var(--roxo);color:#f6ead8}
-.contato .lista p{margin:.3em 0}
+.contato{background:var(--roxo);color:#f6ead8;padding:72px 0 80px}
+.titulo-filete{display:flex;align-items:center;justify-content:center;gap:20px;margin-bottom:40px}
+.titulo-filete h2{margin:0;color:#fff;text-align:center;white-space:nowrap;flex:none}
+.titulo-filete span{flex:0 1 120px;min-width:24px;height:1px;background:var(--ouro)}
+.cartoes{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.cartao{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:32px 20px 28px;border:1px solid #c9a06359;border-radius:16px;background:#ffffff08;color:inherit;text-decoration:none;transition:border-color .2s,background .2s}
+a.cartao:hover,a.cartao:focus-visible{border-color:var(--ouro);background:#ffffff12}
+.cartao svg{width:44px;height:44px;padding:10px;border:1px solid var(--ouro);border-radius:50%;color:var(--ouro2);margin-bottom:8px;box-sizing:content-box}
+.cartao small{font-size:13px;color:#d6c2d0}
+.cartao b{font:600 24px/1.2 "Cormorant Garamond",Georgia,serif;color:var(--ouro2);overflow-wrap:anywhere}
+@media(prefers-reduced-motion:reduce){.cartao{transition:none}}
 footer{background:#2b0126;color:#cdb9c8;font-size:14px;padding:32px 0}
 footer p{margin:.4em 0;max-width:70em}
 /* calculadora */
@@ -163,11 +172,9 @@ input[type=text],input[type=email],input[type=tel],input[type=time],input[type=n
     <div class="areas" id="areas"></div>
   </div></section>
 
-  <section class="contato" id="contato"><div class="wrap dois">
-    <div>
-      <h2>Meu contato</h2>
-    </div>
-    <div class="lista" id="dadosContato"></div>
+  <section class="contato" id="contato"><div class="wrap">
+    <div class="titulo-filete"><span></span><h2>Meu contato</h2><span></span></div>
+    <div class="cartoes" id="dadosContato"></div>
   </div></section>
 </main>
 
@@ -273,12 +280,23 @@ $('areas').innerHTML = AREAS.map(([t,d]) => `<div class="area"><h3>${t}</h3><p>$
 
 // ---- contato ----
 const wa = C.whatsapp ? `https://wa.me/${C.whatsapp}` : '';
+const ICO = {
+  whats: '<path d="M5 19l1.2-3.6A8 8 0 1 1 9 18.3z"/><path d="M9.5 9.5c.3 1.8 1.6 3.4 3.6 4.1l1-1 1.6.8-.4 1.4c-3 .2-6.3-2.9-6.2-6l1.4-.4.8 1.6z"/>',
+  insta: '<rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.6"/><circle cx="16.8" cy="7.2" r=".6" fill="currentColor"/>',
+  local: '<path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/>',
+  oab: '<path d="M12 4v16M7 20h10M5 8h14M12 4l-1 1M5 8l-2.5 6a2.5 2.5 0 0 0 5 0zM19 8l-2.5 6a2.5 2.5 0 0 0 5 0z"/>',
+  mail: '<rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="M4 7l8 6 8-6"/>'
+};
+const svg = k => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICO[k]}</svg>`;
+const cartao = (k, rot, val, href) => href
+  ? `<a class="cartao" href="${href}" target="_blank" rel="noopener">${svg(k)}<small>${rot}</small><b>${esc(val)}</b></a>`
+  : `<div class="cartao">${svg(k)}<small>${rot}</small><b>${esc(val)}</b></div>`;
 $('dadosContato').innerHTML = [
-  C.whatsapp ? `<p>WhatsApp: <a href="${wa}" target="_blank" rel="noopener">${esc(C.whatsapp.replace(/^55(\d{2})(\d{5})(\d{4})$/,'($1) $2-$3'))}</a></p>` : '',
-  C.email ? `<p>E-mail: <a href="mailto:${esc(C.email)}">${esc(C.email)}</a></p>` : '',
-  C.instagram ? `<p>Instagram: <a href="https://instagram.com/${esc(C.instagram)}" target="_blank" rel="noopener">@${esc(C.instagram)}</a></p>` : '',
-  `<p>Cidade: ${esc(C.cidade||'')}</p>`,
-  !C.instagram ? `<div class="preencher" style="color:#ead9e5">Instagram (opcional).</div>` : ''
+  C.whatsapp ? cartao('whats', 'WhatsApp', C.whatsapp.replace(/^55(\d{2})(\d{5})(\d{4})$/,'($1) $2-$3'), wa) : '',
+  C.instagram ? cartao('insta', 'Instagram', '@' + C.instagram, `https://instagram.com/${encodeURIComponent(C.instagram)}`) : '',
+  C.email ? cartao('mail', 'E-mail', C.email, `mailto:${C.email}`) : '',
+  C.cidade ? cartao('local', 'Cidade', C.cidade) : '',
+  cartao('oab', 'Inscrição', 'OAB/PR 96.864')
 ].join('');
 
 // ---- rota ----
