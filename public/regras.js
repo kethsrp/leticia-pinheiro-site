@@ -1,5 +1,5 @@
 /*
- * REGRAS DA CALCULADORA (edite aqui quando a lei mudar)
+ * REGRAS DA CALCULADORA (edite aqui quando a Lei mudar)
  * ----------------------------------------------------
  * Todo o cálculo lê este arquivo. Para atualizar, mude os números ou as datas
  * e altere "atualizadoEm". Não é preciso mexer no resto do código.
@@ -37,7 +37,7 @@ window.REGRAS = {
 
   // Domingos
   domingoMulheres: { folgasPorMes: 2, texto: "A CLT (art. 386) garante às mulheres que trabalham aos domingos uma escala de revezamento quinzenal, ou seja, um domingo de folga a cada 15 dias (cerca de 2 por mês)." },
-  domingoGeral: { aCadaSemanas: 3, texto: "No comércio, a lei garante pelo menos um domingo de folga a cada 3 semanas. Outras atividades seguem a escala de revezamento própria." },
+  domingoGeral: { aCadaSemanas: 3, texto: "No comércio, a Lei garante pelo menos um domingo de folga a cada 3 semanas. Outras atividades seguem a escala de revezamento própria." },
 
   noturno: { inicio: "22:00", fim: "05:00", texto: "Trabalho entre 22h e 5h é noturno: a hora conta como 52min30s e há adicional de no mínimo 20% (art. 73 da CLT)." },
 
